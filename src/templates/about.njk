@@ -1,0 +1,66 @@
+{% set page = { key: "about", title: "About" } %}
+{% extends "base.njk" %}
+{% block content %}
+
+<header class="py-5 bg-light border-bottom">
+  <div class="container">
+    <h1 class="fw-bold">About / Services</h1>
+    <p class="lead text-secondary mb-0">How this project composes Bootstrap patterns into clean layouts.</p>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div id="components" class="row g-4">
+      {% for c in about.cards %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{ c.title }}</h5>
+            <p class="card-text">{{ c.text }}</p>
+            {% if c.link %}
+            <a href="{{ c.link.href }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">{{ c.link.label }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="row mt-5">
+      <div class="col-lg-8">
+        <h3 class="fw-semibold mb-3">FAQs</h3>
+        <div class="accordion" id="faq">
+          {% for q in about.faq %}
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ loop.index }}">
+                {{ q.q }}
+              </button>
+            </h2>
+            <div id="faq{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#faq">
+              <div class="accordion-body">{{ q.a }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Tech Stack</h5>
+            <ul class="text-secondary mb-0">
+              {% for t in about.stack %}
+              <li>{{ t }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="alert alert-primary mt-3" role="alert">Tip: Keep your code clean, indented, and componentized.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

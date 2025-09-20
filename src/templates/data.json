@@ -1,0 +1,57 @@
+{
+  "site": {
+    "title": "Bootstrap Remix",
+    "brand": "BootstrapRemix",
+    "description": "A vibrant JAM-friendly Bootstrap 5 site compiled with Nunjucks + Gulp.",
+    "year": 2025,
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "hero": {
+      "title": "Build Clean & Modern UIs",
+      "subtitle": "Using Bootstrap 5 components remixed into elegant layouts.",
+      "ctaPrimary": { "label": "Learn More", "href": "/about.html" },
+      "ctaSecondary": { "label": "Get in Touch", "href": "/contact.html" },
+      "image": "https://picsum.photos/1200/500?random=5"
+    },
+    "footerLinks": [
+      { "label": "About", "href": "/about.html" },
+      { "label": "Contact", "href": "/contact.html" },
+      { "label": "Bootstrap", "href": "https://getbootstrap.com/", "external": true }
+    ]
+  },
+  "home": {
+    "features": [
+      { "icon": "bi-grid",   "title": "Component Synergy", "text": "Navbars, cards, forms, and modals working together elegantly.", "cta": { "label": "See Components", "href": "/about.html#components" } },
+      { "icon": "bi-phone",  "title": "Fully Responsive",  "text": "Bootstrap grid & utilities ensure great display on any device.", "cta": { "label": "Learn Layout", "href": "/about.html#layout" } },
+      { "icon": "bi-rocket", "title": "Deploy Fast",       "text": "Host on GitHub Pages or Netlify in minutes with zero backend.", "cta": { "label": "Start Now", "href": "/contact.html" } }
+    ],
+    "cta": {
+      "title": "Need a custom component?",
+      "text": "Ping us via the contact form — we respond quickly.",
+      "button": "Contact"
+    }
+  },
+  "about": {
+    "cards": [
+      { "title": "Remixed Components", "text": "We pick parts from Bootstrap examples (navbars, cards, carousels, forms, modals) and assemble fresh, original pages.", "link": { "label": "Examples", "href": "https://getbootstrap.com/docs/5.3/examples/" } },
+      { "title": "Design Goals", "text": "Clarity & polish · Responsive first · Smart utility use" },
+      { "title": "Layout System", "text": "Grid + spacing utilities keep composition tidy across viewports.", "link": { "label": "Grid Docs", "href": "https://getbootstrap.com/docs/5.3/layout/grid/" } }
+    ],
+    "faq": [
+      { "q": "Are we allowed custom CSS?", "a": "Yes—Bootstrap is the main framework; tasteful custom CSS is welcome when needed." },
+      { "q": "Do I need a backend for the contact form?", "a": "No. If you deploy on Netlify, you can use Netlify Forms. Otherwise, keep it as a client-side demo." },
+      { "q": "Where should I host?", "a": "GitHub Pages or Netlify are both fine. See README for steps." }
+    ],
+    "stack": ["HTML5", "CSS3", "Bootstrap 5", "Git & GitHub", "GitHub Pages / Netlify"]
+  },
+  "contact": {
+    "info": {
+      "location": "Anywhere on the web",
+      "email": "hello@example.com",
+      "hours": "Mon–Fri · 9:00–18:00"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{% set page = { key: "home", title: "Home" } %}
+{% extends "base.njk" %}
+{% block content %}
+
+<section class="text-center bg-light">
+  <div class="container py-5">
+    <h1 class="fw-bold display-5">{{ site.hero.title }}</h1>
+    <p class="lead text-secondary">{{ site.hero.subtitle }}</p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="{{ site.hero.ctaPrimary.href }}" class="btn btn-primary btn-lg">{{ site.hero.ctaPrimary.label }}</a>
+      <a href="{{ site.hero.ctaSecondary.href }}" class="btn btn-outline-secondary btn-lg">{{ site.hero.ctaSecondary.label }}</a>
+    </div>
+    <img src="{{ site.hero.image }}" class="img-fluid rounded-4 shadow mt-5 hero-img" alt="Hero banner">
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row mb-4 text-center">
+      <h2 class="fw-bold">Features</h2>
+      <p class="text-secondary">A curated set of components combined into responsive layouts.</p>
+    </div>
+    <div class="row g-4">
+      {% for f in home.features %}
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center">
+            <div class="feature-icon mb-3"><i class="bi {{ f.icon }}"></i></div>
+            <h5 class="card-title">{{ f.title }}</h5>
+            <p class="card-text text-secondary">{{ f.text }}</p>
+            {% if f.cta %}
+            <a href="{{ f.cta.href }}" class="btn btn-outline-primary btn-sm">{{ f.cta.label }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="bg-primary text-white text-center py-5">
+  <div class="container">
+    <h3 class="fw-semibold mb-3">{{ home.cta.title }}</h3>
+    <p class="mb-4">{{ home.cta.text }}</p>
+    <a href="/contact.html" class="btn btn-light btn-lg">{{ home.cta.button }}</a>
+  </div>
+</section>
+
+{% endblock %}

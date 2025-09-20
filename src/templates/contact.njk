@@ -1,0 +1,79 @@
+{% set page = { key: "contact", title: "Contact" } %}
+{% extends "base.njk" %}
+{% block content %}
+
+<header class="py-5 bg-light border-bottom">
+  <div class="container">
+    <h1 class="fw-bold">Contact</h1>
+    <p class="lead text-secondary mb-0">Drop a message — we’ll get back soon.</p>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="needs-validation card p-4 shadow-sm border-0" novalidate>
+          <input type="hidden" name="form-name" value="contact">
+          <div class="mb-3 d-none">
+            <label>Don’t fill this out</label>
+            <input name="bot-field" class="form-control">
+          </div>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-control" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subject</label>
+              <input type="text" name="subject" class="form-control" required>
+              <div class="invalid-feedback">Subject is required.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea name="message" rows="5" class="form-control" required></textarea>
+              <div class="invalid-feedback">Please write a message.</div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mt-4">
+            <button class="btn btn-primary px-4" type="submit">Send</button>
+            <button class="btn btn-outline-secondary" type="reset">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Contact Info</h5>
+            <p class="mb-2"><i class="bi bi-geo"></i> {{ contact.info.location }}</p>
+            <p class="mb-2"><i class="bi bi-envelope"></i> {{ contact.info.email }}</p>
+            <p class="mb-0"><i class="bi bi-clock"></i> {{ contact.info.hours }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', e => {
+      if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+
+{% endblock %}
